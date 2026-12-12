@@ -357,7 +357,8 @@ KPI (`metric_values`): MRR ~46–47 тыс. (локальная валюта), s
 3. **Мультиаккаунтинг:** FCM-токен — прокси-признак; переустановка приложения даёт новый токен, поэтому оценка — нижняя граница. `appmetrica_*` в дампе пусты, `device_identifier` — build fingerprint, а не уникальный ID устройства. В клиентских логах устойчивого device-id нет (AdvertisingId упоминается без значения).
 4. **Валюты:** суммы в `orders`/`transactions` — в локальных валютах провайдеров; абсолютную выручку корректно считать только с конвертацией, поэтому в отчёте упор на доли и количество.
 5. **KPI из `metric_values`** рассчитаны владельцем по своей методике и могут не совпадать с пересчётом по сырым данным.
-6. Данные — снимок на конец сентября 2026; более поздние события не учтены.
+6. **Huawei/HMS отдельно не выделен:** в `devices.os` нет значения `huawei`, а `hms_push_token` пуст, поэтому платформенный срез построен по android/ios/windows/macos.
+7. Данные — снимок на конец сентября 2026; более поздние события не учтены.
 
 ---
 
@@ -378,7 +379,7 @@ KPI (`metric_values`): MRR ~46–47 тыс. (локальная валюта), s
 ## 7. Как воспроизвести
 
 ```bash
-cd "результаты_практики"
+cd synaptik-case-3
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # 1) выгрузка нужных таблиц во временную папку (не всего хранилища)
@@ -388,8 +389,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/analysis_db.py
 
 # 3) анализ логов (H2, H4, H6) — выборка из logs.zip через Range
-.venv/bin/python скрипты/logs_analyze.py 150
-.venv/bin/python скрипты/logs_analyze.py 260 _free data/log_target_users.csv
+.venv/bin/python scripts/logs_analyze.py 150
+.venv/bin/python scripts/make_log_targets.py
+.venv/bin/python scripts/logs_analyze.py 260 _free data/log_target_users.csv
 .venv/bin/python scripts/traffic_events.py
 .venv/bin/python scripts/analysis_logs.py
 .venv/bin/python scripts/check_task_extra.py   # длительность free, поиск 15 ГБ, device-id в логах
@@ -401,14 +403,15 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 Структура результатов:
 
 ```
-результаты_практики/
-├── отчёт.md
+synaptik-case-3/
+├── REPORT.md
 ├── README.md
-├── data_dictionary.md
+├── DATA_DICTIONARY.md
 ├── requirements.txt
-├── скрипты/        # воспроизводимый код
-├── data/         # агрегированные CSV (без ПД)
-└── charts/        # PNG
+├── task.md
+├── scripts/        # воспроизводимый код
+├── data/           # агрегированные CSV (без ПД)
+└── charts/         # PNG
 ```
 
 ---
