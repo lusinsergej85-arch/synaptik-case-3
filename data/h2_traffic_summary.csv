@@ -1,0 +1,2 @@
+users,user_days,median_gb,p75_gb,p90_gb,p95_gb,p99_gb,share_days_ge_50pct,share_days_ge_80pct,share_days_limit_hit,share_days_with_ad_extension,max_limit_gb,max_ads_stacked
+19,148,0.11,0.485,1.079,1.506,1.927,0.318,0.095,0.027,0.27,2.91,13

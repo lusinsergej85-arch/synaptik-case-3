@@ -1,0 +1,6 @@
+os,archives,lines,errors,errors_per_1k_lines
+android,349,125884412,7485423,59.46
+androidTv,5,143056,5403,37.77
+windows,5,255920,36538,142.77
+macOs,3,2735682,111059,40.6
+ios,1,4844824,145447,30.02

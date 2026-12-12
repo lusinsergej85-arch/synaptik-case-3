@@ -1,0 +1,41 @@
+signature,count
+[Dio Retry] main <ts> [E] Network Exception,607
+[Dio App Request] main <ts> [E] Network Exception,352
+[Main] main <ts> [I] Received <n> error for api/v3/app/info with Request-ID: <uuid>,311
+[Main] main <ts> [I] Received <n> error for api/v1/auth/verify with Request-ID: <uuid>,275
+[Main] main <ts> [W] Cloud messaging init timed out: TimeoutException after <n>:<n>:<n>.<n>: Cloud messaging initialize exceeded <n>:<n>:<n>.<n>. Push notifications will be disabled.,255
+Network exception,235
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for ire-oneid.shalltry.com. > Post ""https://dns.quad9.net/dns-query"": EOF",192
+<n>/<n>/<n> <n>:<n>:<n>.<n> from tcp:<ip> rejected proxy/socks: failed to read request > EOF,135
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.google/dns-query"": context deadline exceeded",114
+Error message: This exception was thrown because the response has a status code of <n> and RequestOptions.validateStatus was configured to throw for this status code.,102
+ErrorType: DioExceptionType.badResponse,97
+"The status code of <n> has the following meaning: ""Client error - the request contains bad syntax or cannot be fulfilled""",97
+In order to resolve this exception you typically have either to verify and fix your request code or you have to fix the server code.,95
+<n>/<n>/<n> <n>:<n>:<n>.<n> from tcp:<ip> rejected proxy/socks: failed to read request > read tcp <ip>-><ip>: read: connection reset by peer,92
+"[CyclicConnectionConfigManager] main <ts> [E] Error getting server config: DioException(type=DioExceptionType.badResponse, status=<n>, path=api/v2/location/link?autoSelect=true, message=This exception",88
+"[WebSocketService] main <ts> [E] connect failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",85
+[Main] main <ts> [I] Received <n> error for api/v1/auth/device/push-tokens with Request-ID: <uuid>,83
+[VpnBloc] main <ts> [E] Exception occurred during to get new configuration: DioException [bad response]: This exception was thrown because the response has a status code of <n> and RequestOptions.vali,82
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://cloudflare-dns.com/dns-query"": context deadline exceeded",81
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",81
+ErrorType: DioExceptionType.connectionError,80
+[Main] main <ts> [I] Received <n> error for api/v1/user/profile with Request-ID: <uuid>,79
+[WebSocketAccessTokenSync] main <ts> [W] WS token sync REST call failed (null): DioException [connection error]: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error w,76
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",76
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",73
+"[WebSocketClient] main <ts> [E] Handshake failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",71
+Error message: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error which most likely cannot be solved by the library.,70
+ErrorType: DioExceptionType.unknown,69
+Error message: null,69
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] proxy/tun: connection reset by peer,64
+[GlobalPushTopicSubscription] main <ts> [W] Global notification topic subscribe failed (attempt <n>): TimeoutException after <n>:<n>:<n>.<n>: Future not completed. Next retry in 3s.,60
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.quad9.net/dns-query"": context deadline exceeded",57
+[WebSocketService] main <ts> [E] connect failed: TimeoutException after <n>:<n>:<n>.<n>: Future not completed,56
+"Error: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",55
+"[RemoteConfig] main <ts> [I] RemoteConfig settings applied. fetchTimeout=<n>:<n>:<n>.<n>, minimumFetchInterval=<n>:<n>:<n>.<n>.",53
+ErrorType: DioExceptionType.connectionTimeout,51
+"Error message: The request connection took longer than <n>:<n>:<n>.<n> and it was aborted. To get rid of this exception, try raising the RequestOptions.connectTimeout above the duration of <n>:<n>:<n>",50
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for dns.nullsproxy.com. > Post ""https://dns.google/dns-query"": context deadline exceeded",43
+"[WebSocketService] main <ts> [E] connect failed: WebSocketChannelException: WebSocketException: Connection to 'https://api.pipster.win:<n>/api/v1/notifications/ws#' was not upgraded to websocket, HTTP",43
+[GlobalPushTopicSubscription] main <ts> [W] Global notification topic subscribe failed (attempt <n>): TimeoutException after <n>:<n>:<n>.<n>: Future not completed. Next retry in 6s.,42

@@ -1,0 +1,12 @@
+metric,value
+direct_buyers,6828.0
+median_free_before_purchase_d,0.0
+p25_free_before_purchase_d,0.0
+p75_free_before_purchase_d,3.24
+p90_free_before_purchase_d,58.0
+max_free_before_purchase_d,596.12
+trial_buyers,12589.0
+median_free_before_trial_d,0.01
+median_trial_to_paid_d,2.88
+trial_no_purchase,9608.0
+median_trial_to_delete_no_purchase_d,2.86

@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+db/
+data_extracted/
+work/
+*.duckdb
+*.log
+*.zip
+*.tar.gz
