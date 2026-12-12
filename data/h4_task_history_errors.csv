@@ -2,10 +2,10 @@ err,n
 успех,358
 "Ошибка подключения к серверу: ssh: handshake failed: ssh: unable to authenticate, attempted methods [none password], no supported methods remain",13
 Ошибка создания PAID_VLESS_TCP_REALITY_XHTTP хоста в remna: error create host validate: invalid: remark (string: len <n> greater than maximum <n>),3
-Ошибка подключения к серверу: dial tcp <n>.<n>.<n>.<n>:<n>: connect: connection timed out,3
 "Ошибка создания ноды в remna: error create node decode response: decode application/json: invalid: statusCode (field required), errors (field required)",3
-Ошибка подключения к серверу: ssh: handshake failed: read tcp <n>.<n>.<n>.<n>:<n>-><n>.<n>.<n>.<n>:<n>: read: connection reset by peer,2
+Ошибка подключения к серверу: dial tcp <n>.<n>.<n>.<n>:<n>: connect: connection timed out,3
 Ошибка создания ноды в remna: unknown response remnawave &{{<n>-<n>-<n>T<n>:<n>:<n>.<n>Z true} {/api/nodes true} {Create node error true} {A<n> true}},2
-Ошибка подключения к серверу: dial tcp <n>.<n>.<n>.<n>:<n>: connect: connection refused,1
+Ошибка подключения к серверу: ssh: handshake failed: read tcp <n>.<n>.<n>.<n>:<n>-><n>.<n>.<n>.<n>:<n>: read: connection reset by peer,2
 Ошибка записи скрипта: connection lost,1
+Ошибка подключения к серверу: dial tcp <n>.<n>.<n>.<n>:<n>: connect: connection refused,1
 Ошибка создания SFTP клиента: ssh: subsystem request failed,1

@@ -1,2 +1,2 @@
-users_with_reward_events,reward_event_lines,median_shows_per_user,max_shows_per_user
-18,12190,67.0,8683
+users_with_reward_events,users_with_reward_shown,reward_event_lines,reward_shown_total,reward_fail_total,median_events_per_user,max_events_per_user
+555,65,140060,20179,2324,8.0,58493

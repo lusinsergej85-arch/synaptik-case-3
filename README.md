@@ -11,8 +11,8 @@
 ## Что сделано
 
 - Данные получены через публичный API Яндекс.Диска с использованием HTTP `Range`: полная копия облака (включая `logs.zip` на 5 ГБ) не выгружалась.
-- Проанализированы `users`, `devices`, `sessions`, `orders`, `subscribe`, `transactions`, `adv_view_history` и клиентские логи.
-- Из `logs.zip` извлечена выборка **363 архива** (321 пользователь, 1,18 ГБ); разобраны события трафика и ошибок.
+- Проанализированы `users`, `devices`, `sessions`, `orders`, `subscribe`, `transactions`, `adv_view_history`, `user_connection_logs` и все клиентские логи.
+- Из `logs.zip` обработаны **все 926 архивов** (787 пользователей, 469,1 млн строк); разобраны события трафика и ошибок.
 - Сформулированы и **отдельно проверены 7 гипотез** — у каждой метод, цифры, вердикт и рекомендация.
 
 ## Основные результаты
@@ -20,10 +20,10 @@
 | # | Гипотеза | Вердикт | Ключевое подтверждение |
 |---|---|---|---|
 | H1 | Мультиаккаунты ради триала | Частично | Триал в кластерах по push-токену ×3,5; ≥272 «лишних» триала |
-| H2 | Лимит 500 МБ/день занижен | Да | p90 = 1,08 ГБ/день; 27% дней расширяют рекламой |
+| H2 | Лимит 500 МБ/день занижен | Да | p90 = 1,52 ГБ/день; 42,9% дней расширяют рекламой |
 | H3 | Покупка после/без триала | Да | 56,7% конверсия триала; 35,2% покупают без триала; 70,6% прямых покупок в 1-й день |
-| H4 | Паттерны ошибок | Да | Сеть / DNS / SOCKS / конфиг; у бесплатных ошибок в 1,7 раза больше |
-| H5 | Апгрейды и churn | Частично | 85,6% Lite-подписок отключены; Lite→Silver лишь 1 291 |
+| H4 | Паттерны ошибок | Да | Сеть / DNS / SOCKS / конфиг; у бесплатных ошибок в 3,2 раза больше |
+| H5 | Апгрейды и churn | Частично | 85,6% Lite отключены; Lite→Silver 1 291; платящие 69 коннектов/23 дня против 3/2 у бесплатных |
 | H6 | Rewarded-реклама | Частично | +18% оплат / +35% триалов (selection bias) |
 | H7 | Платёжная воронка | Да | Yookassa ~44% неуспеха; TipTopPay/Heleket ~94% |
 
@@ -38,9 +38,10 @@ REPORT.md            Полный отчёт по 7 гипотезам
 DATA_DICTIONARY.md   Описание таблиц, полей и агрегатов
 requirements.txt     Зависимости Python
 task.md              Исходное задание
-scripts/             Воспроизводимый код
+scripts/             Воспроизводимый код (включая full_logs.py, connection_logs.py)
 data/                Агрегированные CSV (без ПД)
 charts/              Графики PNG
+work/                Внутренние артефакты полного прогона (gitignored)
 ```
 
 ## Воспроизведение
@@ -55,16 +56,27 @@ python3 -m venv .venv
 # 2) агрегаты по БД (H1, H3, H5, H6, H7)
 .venv/bin/python scripts/analysis_db.py
 
-# 3) выборка из logs.zip через Range + разбор (H2, H4, H6)
-.venv/bin/python scripts/logs_analyze.py 150
-.venv/bin/python scripts/make_log_targets.py
-.venv/bin/python scripts/logs_analyze.py 260 _free data/log_target_users.csv
-.venv/bin/python scripts/traffic_events.py
-.venv/bin/python scripts/analysis_logs.py
+# 3) полный прогон всех 926 архивов logs.zip через Range (~70 минут)
+.venv/bin/python scripts/full_logs.py
+
+# 4) пересчёт H2/H4/H6 по полным логам
+.venv/bin/python scripts/analysis_full.py
+
+# 5) серверные connection-логи (скачиваются по одному и удаляются)
+.venv/bin/python scripts/connection_logs.py
+
+# 6) дополнительные проверки ТЗ
 .venv/bin/python scripts/check_task_extra.py
 
-# 4) графики
+# 7) графики
 .venv/bin/python scripts/make_charts.py
+
+# опционально: быстрый срез вместо полного прогона
+# .venv/bin/python scripts/logs_analyze.py 150
+# .venv/bin/python scripts/make_log_targets.py
+# .venv/bin/python scripts/logs_analyze.py 260 _free data/log_target_users.csv
+# .venv/bin/python scripts/traffic_events.py
+# .venv/bin/python scripts/analysis_logs.py
 ```
 
 Временная папка для сырых данных задаётся переменной `SYNAPTIK_TMP` (по умолчанию `$TMPDIR/synaptik_tmp`). В репозитории её нет.
@@ -77,7 +89,7 @@ python3 -m venv .venv
 
 ## Ограничения
 
-- Логи — выборка 363 из 926 архивов (1,18 ГБ из 5,08 ГБ), смещена к пользователям с инцидентами.
-- По трафику — 19 пользователей / 148 user-days; месячный лимит 15 ГБ в клиентских логах не логируется.
+- Логи — **100% предоставленных** (926/926 архивов, 787 пользователей), но это логи только пользователей с инцидентами.
+- По трафику — 79 пользователей / 422 user-days; месячный лимит 15 ГБ в клиентских логах не логируется.
 - Мультиаккаунтинг оценивается по FCM-токену — нижняя граница (переустановка даёт новый токен).
 - Суммы в локальных валютах; в отчёте упор на доли и количества.

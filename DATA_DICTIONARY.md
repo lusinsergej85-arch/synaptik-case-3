@@ -39,7 +39,7 @@
 
 `db_structure/*.csv` — DDL-фрагменты (колонки + внешние ключи). Использованы для восстановления схемы.
 
-Дополнительно: `logs.zip` — 926 вложенных архивов по 787 пользователям (папка = `user_id`). Внутри: `*.log` (логи приложения), `vpn_error_log.txt`, `peepster_logs.txt`. Извлекались выборочно через Range.
+Дополнительно: `logs.zip` — 926 вложенных архивов по 787 пользователям (папка = `user_id`). Внутри: `*.log` (логи приложения), `vpn_error_log.txt`, `peepster_logs.txt`. Обработаны **полностью (926/926)** через Range, без сохранения архива целиком.
 
 ---
 
@@ -63,10 +63,14 @@
 | `h5_active_subscriptions.csv` | Активные подписки на конец периода |
 | `h5_plan_transitions.csv` | Матрица переходов между тарифами |
 | `h5_kpi_monthly.csv` | MRR, churn, retention, LTV по месяцам |
+| `h5_connection_summary.csv` | Сводка по 22,75 млн серверных подключений |
+| `h5_connection_activity.csv` | Активность: платящие vs бесплатные (медианы коннектов/дней) |
+| `h5_connection_monthly.csv` | Подключения и пользователи по месяцам |
+| `h4_connection_nodes.csv` | Топ-30 нод по подключениям (node_ref, без реальных ID) |
 | `h6_ads_vs_conversion.csv` | Конверсия смотревших/не смотревших рекламу |
 | `h6_views_distribution.csv` | Распределение числа просмотров |
 | `h6_reward_logs_summary.csv` | Reward-события из логов |
-| `h6_reward_logs_by_user.csv` | Reward-события по пользователям |
+| `h6_reward_logs_by_user.csv` | Reward-события по пользователям (внутренний, не публикуется) |
 | `h7_transactions_by_provider.csv` | Статусы транзакций по провайдерам |
 | `h7_transactions_by_month.csv` | Статусы транзакций по месяцам |
 | `h7_saved_payment_methods.csv` | Доля отключённых карт |

@@ -77,13 +77,13 @@ def h3cohort():
 def h2():
     ud = pd.read_csv(D / "h2_traffic_userdays.csv")
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-    ax[0].hist(ud.used_gb.clip(upper=3), bins=40, color="#4C72B0")
+    ax[0].hist(ud.used_gb.clip(upper=5), bins=50, color="#4C72B0")
     ax[0].axvline(0.5, color="#C44E52", ls="--", label="Базовый лимит 0.5 ГБ")
     ax[0].set_title("Суточное потребление трафика")
     ax[0].set_xlabel("ГБ/день"); ax[0].set_ylabel("Число user-days"); ax[0].legend()
     xs = np.sort(ud.used_gb.values)
     ax[1].plot(xs, np.arange(1, len(xs) + 1) / len(xs), color="#55A868")
-    for v, lbl in [(0.5, "0.5 ГБ"), (1.0, "1 ГБ"), (1.5, "1.5 ГБ")]:
+    for v, lbl in [(0.5, "0.5 ГБ"), (1.5, "1.5 ГБ"), (3.0, "3 ГБ")]:
         ax[1].axvline(v, ls=":", color="#999")
         ax[1].text(v, .05, lbl, rotation=90, fontsize=8)
     ax[1].set_title("Накопленная доля user-days")
@@ -190,6 +190,23 @@ def h3free():
     save(fig, "h3_free_duration.png")
 
 
+def h5conn():
+    s = pd.read_csv(D / "h5_connection_activity.csv")
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    x = np.arange(len(s))
+    ax[0].bar(x, s.median_connections, color=["#C44E52", "#4C72B0"])
+    ax[0].set_xticks(x); ax[0].set_xticklabels(s.segment, rotation=10)
+    ax[0].set_title("Медиана подключений на пользователя")
+    for i, v in enumerate(s.median_connections):
+        ax[0].text(i, v + 1, f"{v}", ha="center")
+    ax[1].bar(x, s.median_active_days, color=["#C44E52", "#4C72B0"])
+    ax[1].set_xticks(x); ax[1].set_xticklabels(s.segment, rotation=10)
+    ax[1].set_title("Медиана активных дней")
+    for i, v in enumerate(s.median_active_days):
+        ax[1].text(i, v + .5, f"{v}", ha="center")
+    save(fig, "h5_connection.png")
+
+
 if __name__ == "__main__":
-    h1(); h3(); h3cohort(); h3free(); h2(); h5(); h5kpi(); h4(); h6(); h7()
+    h1(); h3(); h3cohort(); h3free(); h2(); h5(); h5kpi(); h5conn(); h4(); h6(); h7()
     print("Графики:", sorted(p.name for p in G.glob("*.png")))

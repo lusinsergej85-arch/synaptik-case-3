@@ -1,2 +1,2 @@
-users,user_days,median_gb,p75_gb,p90_gb,p95_gb,p99_gb,share_days_ge_50pct,share_days_ge_80pct,share_days_limit_hit,share_days_with_ad_extension,max_limit_gb,max_ads_stacked
-19,148,0.11,0.485,1.079,1.506,1.927,0.318,0.095,0.027,0.27,2.91,13
+users,user_days,median_gb,p75_gb,p90_gb,p95_gb,p99_gb,max_used_gb,share_days_ge_50pct,share_days_ge_80pct,share_days_limit_hit,share_days_with_ad_extension,max_limit_gb,max_ads_stacked,monthly_rows,monthly_users
+79,422,0.186,0.701,1.522,2.269,3.724,4.299,0.358,0.142,0.201,0.429,4.655,22,0,0

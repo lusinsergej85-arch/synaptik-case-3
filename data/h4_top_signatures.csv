@@ -1,41 +1,51 @@
 signature,count
-[Dio Retry] main <ts> [E] Network Exception,607
-[Dio App Request] main <ts> [E] Network Exception,352
-[Main] main <ts> [I] Received <n> error for api/v3/app/info with Request-ID: <uuid>,311
-[Main] main <ts> [I] Received <n> error for api/v1/auth/verify with Request-ID: <uuid>,275
-[Main] main <ts> [W] Cloud messaging init timed out: TimeoutException after <n>:<n>:<n>.<n>: Cloud messaging initialize exceeded <n>:<n>:<n>.<n>. Push notifications will be disabled.,255
-Network exception,235
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for ire-oneid.shalltry.com. > Post ""https://dns.quad9.net/dns-query"": EOF",192
-<n>/<n>/<n> <n>:<n>:<n>.<n> from tcp:<ip> rejected proxy/socks: failed to read request > EOF,135
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.google/dns-query"": context deadline exceeded",114
-Error message: This exception was thrown because the response has a status code of <n> and RequestOptions.validateStatus was configured to throw for this status code.,102
-ErrorType: DioExceptionType.badResponse,97
-"The status code of <n> has the following meaning: ""Client error - the request contains bad syntax or cannot be fulfilled""",97
-In order to resolve this exception you typically have either to verify and fix your request code or you have to fix the server code.,95
-<n>/<n>/<n> <n>:<n>:<n>.<n> from tcp:<ip> rejected proxy/socks: failed to read request > read tcp <ip>-><ip>: read: connection reset by peer,92
-"[CyclicConnectionConfigManager] main <ts> [E] Error getting server config: DioException(type=DioExceptionType.badResponse, status=<n>, path=api/v2/location/link?autoSelect=true, message=This exception",88
-"[WebSocketService] main <ts> [E] connect failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",85
-[Main] main <ts> [I] Received <n> error for api/v1/auth/device/push-tokens with Request-ID: <uuid>,83
-[VpnBloc] main <ts> [E] Exception occurred during to get new configuration: DioException [bad response]: This exception was thrown because the response has a status code of <n> and RequestOptions.vali,82
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://cloudflare-dns.com/dns-query"": context deadline exceeded",81
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",81
-ErrorType: DioExceptionType.connectionError,80
-[Main] main <ts> [I] Received <n> error for api/v1/user/profile with Request-ID: <uuid>,79
-[WebSocketAccessTokenSync] main <ts> [W] WS token sync REST call failed (null): DioException [connection error]: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error w,76
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",76
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",73
-"[WebSocketClient] main <ts> [E] Handshake failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",71
-Error message: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error which most likely cannot be solved by the library.,70
-ErrorType: DioExceptionType.unknown,69
-Error message: null,69
-<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] proxy/tun: connection reset by peer,64
-[GlobalPushTopicSubscription] main <ts> [W] Global notification topic subscribe failed (attempt <n>): TimeoutException after <n>:<n>:<n>.<n>: Future not completed. Next retry in 3s.,60
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for mtalk.google.com. > Post ""https://dns.quad9.net/dns-query"": context deadline exceeded",57
-[WebSocketService] main <ts> [E] connect failed: TimeoutException after <n>:<n>:<n>.<n>: Future not completed,56
-"Error: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",55
-"[RemoteConfig] main <ts> [I] RemoteConfig settings applied. fetchTimeout=<n>:<n>:<n>.<n>, minimumFetchInterval=<n>:<n>:<n>.<n>.",53
-ErrorType: DioExceptionType.connectionTimeout,51
-"Error message: The request connection took longer than <n>:<n>:<n>.<n> and it was aborted. To get rid of this exception, try raising the RequestOptions.connectTimeout above the duration of <n>:<n>:<n>",50
-"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for dns.nullsproxy.com. > Post ""https://dns.google/dns-query"": context deadline exceeded",43
-"[WebSocketService] main <ts> [E] connect failed: WebSocketChannelException: WebSocketException: Connection to 'https://api.pipster.win:<n>/api/v1/notifications/ws#' was not upgraded to websocket, HTTP",43
-[GlobalPushTopicSubscription] main <ts> [W] Global notification topic subscribe failed (attempt <n>): TimeoutException after <n>:<n>:<n>.<n>: Future not completed. Next retry in 6s.,42
+Network exception,1139310
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/vless/outbound: connection ends > proxy/vless/outbound: failed to deco,977102
+ErrorType: DioExceptionType.connectionError,949921
+Error message: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error which most likely cannot be solved by the library.,913570
+[Dio Retry] main <ts> [E] Network Exception,826573
+[Dio App Request] main <ts> [E] Network Exception,294324
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain api.pipster.win at server UDP:<ip> in serial query mode > app/dns: record not found,268722
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/vless/outbound: connection ends > proxy/vless/outbound: failed to decode res,241279
+"[WebSocketService] main <ts> [E] connect failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",234253
+"[WebSocketClient] main <ts> [E] Handshake failed: WebSocketChannelException: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",223115
+"Error: SocketException: Failed host lookup: 'api.pipster.win' (OS Error: No address associated with hostname, errno = <n>)",222801
+[WebSocketAccessTokenSync] main <ts> [W] WS token sync REST call failed (null): DioException [connection error]: The connection errored: Failed host lookup: 'api.pipster.win' This indicates an error w,222469
++<n> <ts> ERROR [<n> <n>.30s] connection: open outbound connection: dial tcp <ip>: i/o timeout,180620
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/vless/outbound: connection ends > proxy/vless/outbound: failed to tran,151938
++<n> <ts> ERROR [<n> <n>.0s] connection: open outbound connection: dial tcp <ip>: i/o timeout,145049
+ErrorType: DioExceptionType.connectionTimeout,145042
+"Error message: The request connection took longer than <n>:<n>:<n>.<n> and it was aborted. To get rid of this exception, try raising the RequestOptions.connectTimeout above the duration of <n>:<n>:<n>",145042
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain ms.applovin.com at server UDP:<ip> in serial query mode > app/dns: record not found,140513
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] [<n>] transport/internet/reality: REALITY: received real certificate (potential MITM or redirection),140508
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain prod-mediate-events.applovin.com at server UDP:<ip> in serial query mode > app/dns: record not found,129945
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] transport/internet/udp: failed to handle UDP input > io: read/write on closed pipe,96113
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/vless/outbound: failed to find an available destination > common/retry: [con,95527
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] transport/internet: failed to apply socket options > transport/internet: failed to find the interface > route ip+net: no such network interface,95376
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain sdkapi.dsp-api.moloco.com at server UDP:<ip> in serial query mode > app/dns: record not found,95151
+In order to resolve this exception you typically have either to verify and fix your request code or you have to fix the server code.,89017
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] transport/internet/splithttp: failed to POST https://rutube.ru/ > Post ""https://rutube.ru/"": read tcp <ip>-><ip>: read: connection reset by peer",88798
+[Main] main <ts> [I] Received <n> error for api/v3/app/info with Request-ID: <uuid>,78798
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] transport/internet/splithttp: failed to GET http://<ip>/api/v1/stream/ > Get ""http://<ip>/api/v1/stream/<uuid>"": read tcp <ip>-><ip>: read: connection reset by",76430
+"The status code of <n> has the following meaning: ""Client error - the request contains bad syntax or cannot be fulfilled""",76190
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for z-m-gateway.facebook.com. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",61663
+[Main] main <ts> [I] Received <n> error for api/v1/auth/verify with Request-ID: <uuid>,61316
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for z-m-gateway.facebook.com. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",61105
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g.whatsapp.net. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",60829
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for z-m-gateway.facebook.com. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",60709
+[Main] main <ts> [I] Received <n> error for api/v1/user/profile with Request-ID: <uuid>,59420
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for play.googleapis.com. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",59029
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for play.googleapis.com. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",58771
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for play.googleapis.com. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",58572
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain ms.applvn.com at server UDP:<ip> in serial query mode > app/dns: record not found,58448
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g-fallback.whatsapp.net. > Post ""https://dns.google/dns-query"": io: read/write on closed pipe",57880
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g.whatsapp.net. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",57548
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for z-m-gateway.facebook.com. > Post ""https://dns.google/dns-query"": context deadline exceeded",56794
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g-fallback.whatsapp.net. > Post ""https://cloudflare-dns.com/dns-query"": io: read/write on closed pipe",55095
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g.whatsapp.net. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",54984
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] transport/internet/splithttp: failed to POST https://rutube.ru/ > Post ""https://rutube.ru/"": connect failed for fd <n>: network is unreachable",54217
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] app/proxyman/outbound: app/proxyman/outbound: failed to process outbound traffic > proxy/vless/outbound: failed to find an available destination > common/retry,53441
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for z-m-gateway.facebook.com. > Post ""https://cloudflare-dns.com/dns-query"": context deadline exceeded",53029
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Error] app/dns: failed to retrieve response for g-fallback.whatsapp.net. > Post ""https://dns.quad9.net/dns-query"": io: read/write on closed pipe",52637
+<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] app/dns: failed to lookup ip for domain web.facebook.com at server UDP:<ip> in serial query mode > app/dns: record not found,52060
+"<n>/<n>/<n> <n>:<n>:<n>.<n> [Info] [<n>] transport/internet/splithttp: failed to POST https://rutube.ru/ > Post ""https://rutube.ru/"": connect failed for fd <n>: network is unreachable",51126
