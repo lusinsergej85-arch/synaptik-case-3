@@ -382,20 +382,20 @@ cd "результаты_практики"
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # 1) выгрузка нужных таблиц во временную папку (не всего хранилища)
-.venv/bin/python скрипты/download_tables.py
+.venv/bin/python scripts/download_tables.py
 
 # 2) агрегаты по БД (H1, H3, H5, H6, H7)
-.venv/bin/python скрипты/analysis_db.py
+.venv/bin/python scripts/analysis_db.py
 
 # 3) анализ логов (H2, H4, H6) — выборка из logs.zip через Range
 .venv/bin/python скрипты/logs_analyze.py 150
 .venv/bin/python скрипты/logs_analyze.py 260 _free data/log_target_users.csv
-.venv/bin/python скрипты/traffic_events.py
-.venv/bin/python скрипты/analysis_logs.py
-.venv/bin/python скрипты/check_task_extra.py   # длительность free, поиск 15 ГБ, device-id в логах
+.venv/bin/python scripts/traffic_events.py
+.venv/bin/python scripts/analysis_logs.py
+.venv/bin/python scripts/check_task_extra.py   # длительность free, поиск 15 ГБ, device-id в логах
 
 # 4) графики
-.venv/bin/python скрипты/make_charts.py
+.venv/bin/python scripts/make_charts.py
 ```
 
 Структура результатов:

@@ -57,6 +57,7 @@ python3 -m venv .venv
 
 # 3) выборка из logs.zip через Range + разбор (H2, H4, H6)
 .venv/bin/python scripts/logs_analyze.py 150
+.venv/bin/python scripts/make_log_targets.py
 .venv/bin/python scripts/logs_analyze.py 260 _free data/log_target_users.csv
 .venv/bin/python scripts/traffic_events.py
 .venv/bin/python scripts/analysis_logs.py

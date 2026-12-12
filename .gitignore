@@ -11,3 +11,15 @@ work/
 *.log
 *.zip
 *.tar.gz
+
+# generated raw/identified artifacts (not for public repo)
+data/log_target_users.csv
+data/traffic_events.csv
+data/reward_events.csv
+data/logs_archives.csv
+data/logs_archives_free.csv
+data/logs_error_samples.csv
+data/logs_error_samples_free.csv
+data/h1_log_device_id_samples.csv
+data/h6_reward_logs_by_user.csv
+data/h2_monthly_limit_evidence.csv
